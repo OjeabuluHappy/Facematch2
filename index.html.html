@@ -1,0 +1,1102 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  .fm-root {
+    font-family: 'Inter', var(--font-sans);
+    background: var(--color-background-tertiary);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 8px;
+  }
+
+  .phone-frame {
+    width: 320px;
+    margin: 0 auto;
+    border-radius: 36px;
+    border: 2px solid var(--color-border-secondary);
+    overflow: hidden;
+    position: relative;
+    background: #0d0d12;
+    box-shadow: 0 0 0 6px var(--color-background-secondary);
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 26px;
+    background: #0d0d12;
+    border-radius: 0 0 16px 16px;
+    z-index: 20;
+  }
+
+  .screen {
+    display: none;
+    flex-direction: column;
+    min-height: 640px;
+    position: relative;
+    overflow: hidden;
+  }
+  .screen.active { display: flex; }
+
+  .tab-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 0.5px solid var(--color-border-secondary);
+    background: var(--color-background-primary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: #d4537e;
+    color: #fff;
+    border-color: #d4537e;
+  }
+
+  /* ─── SCREEN 1: CAMERA SCAN ─── */
+  .s1-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #0d0d12 0%, #1a0f1e 50%, #0d0d12 100%);
+  }
+  .s1-topbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 18px 12px;
+  }
+  .s1-logo {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+    flex: 1;
+    text-align: center;
+  }
+  .s1-logo span { color: #f4a0bf; }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 15px;
+  }
+  .s1-camera-area {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 24px;
+  }
+  .face-oval-wrap {
+    position: relative;
+    width: 200px;
+    height: 260px;
+  }
+  .face-oval-wrap svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .s1-bottom {
+    position: relative;
+    z-index: 10;
+    background: rgba(20, 12, 26, 0.75);
+    backdrop-filter: blur(12px);
+    border-top: 0.5px solid rgba(255,255,255,0.12);
+    padding: 16px 18px 24px;
+    border-radius: 0 0 34px 34px;
+  }
+  .s1-ai-feedback {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .ai-chip {
+    background: rgba(212,83,126,0.18);
+    border: 0.5px solid rgba(212,83,126,0.4);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 10px;
+    color: #f4a0bf;
+    font-weight: 500;
+  }
+  .confidence-bar {
+    margin-bottom: 14px;
+  }
+  .confidence-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .conf-track {
+    height: 3px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .conf-fill {
+    width: 87%;
+    height: 100%;
+    background: linear-gradient(90deg, #d4537e, #f4a0bf);
+    border-radius: 2px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .btn-primary {
+    flex: 1;
+    height: 44px;
+    border-radius: 22px;
+    border: none;
+    background: linear-gradient(135deg, #d4537e, #c2427a);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-secondary {
+    flex: 1;
+    height: 44px;
+    border-radius: 22px;
+    border: 0.5px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hint-text {
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ─── SCREEN 2: RESULTS DASHBOARD ─── */
+  .s2-bg { background: #faf7f8; flex: 1; }
+  @media (prefers-color-scheme: dark) { .s2-bg { background: #0f0b10; } }
+  .s2-header {
+    background: linear-gradient(135deg, #1a0f1e, #2d1635);
+    padding: 34px 18px 18px;
+    position: relative;
+  }
+  .s2-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .s2-back { color: #f4a0bf; font-size: 13px; font-weight: 500; }
+  .s2-title { font-size: 14px; font-weight: 600; color: #fff; }
+  .s2-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .s2-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4537e, #f4a0bf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+  .s2-profile-info { flex: 1; }
+  .s2-profile-name { font-size: 15px; font-weight: 600; color: #fff; }
+  .s2-style-tag {
+    font-size: 10px;
+    background: rgba(212,83,126,0.3);
+    color: #f4a0bf;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 3px;
+    display: inline-block;
+  }
+  .s2-tags { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+  .s2-tag {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 10px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+  .s2-body { padding: 14px 14px 24px; overflow-y: auto; }
+  .s2-section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .s2-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .s2-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .s2-card-title { font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+  .match-badge {
+    font-size: 10px;
+    font-weight: 600;
+    background: #eaf3de;
+    color: #3b6d11;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .s2-product-row { display: flex; gap: 8px; }
+  .s2-product-chip {
+    flex: 1;
+    background: var(--color-background-secondary);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    min-width: 0;
+  }
+  .s2-product-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin: 0 auto 5px;
+  }
+  .s2-product-name { font-size: 9px; color: var(--color-text-secondary); line-height: 1.3; }
+  .tryon-btn {
+    width: 100%;
+    height: 32px;
+    border-radius: 16px;
+    border: 0.5px solid #d4537e;
+    background: rgba(212,83,126,0.08);
+    color: #d4537e;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: inherit;
+  }
+
+  /* ─── SCREEN 3: AR TRY-ON ─── */
+  .s3-bg { background: #0d0d12; flex: 1; display: flex; flex-direction: column; }
+  .s3-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 34px 16px 10px;
+    position: relative;
+    z-index: 10;
+  }
+  .s3-camera {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .s3-face-preview {
+    width: 180px;
+    height: 230px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(160deg, #2a1830 0%, #1e1028 100%);
+    border: 1.5px solid rgba(212,83,126,0.3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ar-lip-overlay {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 18px;
+  }
+  .ar-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+  .s3-toggle-row {
+    display: flex;
+    gap: 6px;
+    padding: 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 12px;
+  }
+  .s3-toggle-row::-webkit-scrollbar { display: none; }
+  .s3-toggle {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .s3-toggle.active {
+    background: rgba(212,83,126,0.25);
+    border-color: rgba(212,83,126,0.6);
+    color: #f4a0bf;
+  }
+  .s3-intensity {
+    padding: 0 16px;
+    margin-bottom: 12px;
+  }
+  .s3-int-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+  }
+  .s3-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(212,83,126,0.8) 65%, rgba(255,255,255,0.15) 65%);
+    outline: none;
+  }
+  .s3-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #d4537e;
+    cursor: pointer;
+    border: 2px solid #fff;
+  }
+  .s3-bottom {
+    padding: 10px 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .before-after-btn {
+    flex: 1;
+    height: 38px;
+    border-radius: 19px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .capture-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .capture-inner {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .save-btn {
+    flex: 1;
+    height: 38px;
+    border-radius: 19px;
+    border: none;
+    background: linear-gradient(135deg, #d4537e, #c2427a);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ─── SCREEN 4: PRODUCTS ─── */
+  .s4-bg { background: var(--color-background-tertiary); flex: 1; display: flex; flex-direction: column; }
+  .s4-header { background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 34px 16px 12px; }
+  .s4-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .s4-title { font-size: 16px; font-weight: 600; color: var(--color-text-primary); }
+  .s4-filter-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .s4-filter-row::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 16px;
+    border: 0.5px solid var(--color-border-secondary);
+    background: var(--color-background-primary);
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .filter-chip.active { background: #d4537e; color: #fff; border-color: #d4537e; }
+  .s4-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .product-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+  }
+  .product-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+  .product-info { flex: 1; min-width: 0; }
+  .product-name { font-size: 12px; font-weight: 600; color: var(--color-text-primary); margin-bottom: 2px; }
+  .product-brand { font-size: 10px; color: var(--color-text-tertiary); margin-bottom: 4px; }
+  .product-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .rating-badge { font-size: 10px; color: #ba7517; display: flex; align-items: center; gap: 2px; }
+  .local-badge {
+    font-size: 9px;
+    background: #eaf3de;
+    color: #3b6d11;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .ai-reason { font-size: 9px; color: var(--color-text-tertiary); line-height: 1.4; margin-bottom: 8px; background: var(--color-background-secondary); padding: 5px 8px; border-radius: 8px; }
+  .ai-reason-label { color: #d4537e; font-weight: 600; }
+  .product-actions { display: flex; align-items: center; gap: 8px; }
+  .shade-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--color-border-secondary); }
+  .buy-btn {
+    flex: 1;
+    height: 28px;
+    border-radius: 14px;
+    border: none;
+    background: #d4537e;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* ─── SCREEN 5: PROFILE ─── */
+  .s5-bg { background: var(--color-background-tertiary); flex: 1; display: flex; flex-direction: column; }
+  .s5-header {
+    background: linear-gradient(160deg, #2d1635, #1a0f1e);
+    padding: 34px 18px 20px;
+  }
+  .s5-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .s5-avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .s5-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4537e, #f4a0bf, #c8a6f0);
+    border: 3px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .s5-uname { font-size: 16px; font-weight: 600; color: #fff; }
+  .s5-usub { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .s5-stats { display: flex; gap: 1px; margin-top: 14px; background: rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+  .s5-stat { flex: 1; text-align: center; padding: 10px 4px; }
+  .s5-stat-val { font-size: 16px; font-weight: 600; color: #fff; }
+  .s5-stat-key { font-size: 9px; color: rgba(255,255,255,0.45); }
+  .s5-body { flex: 1; overflow-y: auto; padding: 12px 12px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .pref-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .pref-card-title { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 12px; }
+  .pref-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .pref-row:last-child { margin-bottom: 0; }
+  .pref-label { font-size: 12px; color: var(--color-text-primary); font-weight: 500; }
+  .pref-sub { font-size: 10px; color: var(--color-text-tertiary); margin-top: 1px; }
+  .slider-mini { width: 100px; height: 3px; -webkit-appearance: none; outline: none; border-radius: 2px; background: linear-gradient(90deg, rgba(212,83,126,0.8) 50%, rgba(200,166,240,0.4) 50%); }
+  .slider-mini::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #d4537e; cursor: pointer; border: 2px solid #fff; }
+  .gallery-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 4px; }
+  .gallery-row::-webkit-scrollbar { display: none; }
+  .gallery-thumb {
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+  .improve-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 23px;
+    border: none;
+    background: linear-gradient(135deg, #d4537e, #c8a6f0);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .budget-row { display: flex; gap: 6px; }
+  .budget-chip {
+    flex: 1;
+    height: 30px;
+    border-radius: 15px;
+    border: 0.5px solid var(--color-border-secondary);
+    background: var(--color-background-secondary);
+    color: var(--color-text-secondary);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .budget-chip.active { background: rgba(212,83,126,0.12); border-color: rgba(212,83,126,0.5); color: #d4537e; }
+
+  .pulse-ring {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  .scan-sweep {
+    animation: sweep 2.5s ease-in-out infinite;
+  }
+  @keyframes sweep {
+    0% { transform: translateY(-130px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(130px); opacity: 0; }
+  }
+</style>
+
+<div class="fm-root">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">FaceMatch AI — 5-screen mobile app UI showcase: Camera Scan, Results Dashboard, AR Try-On, Product Recommendations, and Personal Profile</h2>
+
+  <div class="tab-nav" role="tablist">
+    <button class="tab-btn active" onclick="showScreen(1)" role="tab">Camera Scan</button>
+    <button class="tab-btn" onclick="showScreen(2)" role="tab">Results</button>
+    <button class="tab-btn" onclick="showScreen(3)" role="tab">AR Try-On</button>
+    <button class="tab-btn" onclick="showScreen(4)" role="tab">Products</button>
+    <button class="tab-btn" onclick="showScreen(5)" role="tab">Profile</button>
+  </div>
+
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+
+    <!-- SCREEN 1: CAMERA SCAN -->
+    <div class="screen active" id="screen-1" style="background:#0d0d12;">
+      <div class="s1-bg"></div>
+      <div class="s1-topbar">
+        <div style="width:32px"></div>
+        <div class="s1-logo">Face<span>Match</span> AI</div>
+        <div class="icon-btn"><i class="ti ti-settings" aria-hidden="true"></i></div>
+      </div>
+      <div class="s1-camera-area">
+        <div class="face-oval-wrap">
+          <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="faceGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#d4537e" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#d4537e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Camera preview bg -->
+            <rect width="200" height="260" fill="url(#faceGlow)" rx="8"/>
+            <!-- Simulated face silhouette -->
+            <ellipse cx="100" cy="122" rx="66" ry="82" fill="#1e1028"/>
+            <!-- Face oval guide -->
+            <ellipse cx="100" cy="122" rx="72" ry="90" fill="none" stroke="#d4537e" stroke-width="1.5" stroke-dasharray="6,4" class="pulse-ring"/>
+            <!-- Scan sweep line -->
+            <line x1="28" y1="122" x2="172" y2="122" stroke="#d4537e" stroke-width="1" opacity="0.6" class="scan-sweep"/>
+            <!-- Grid overlay on face -->
+            <g opacity="0.15">
+              <line x1="75" y1="40" x2="75" y2="200" stroke="#f4a0bf" stroke-width="0.5"/>
+              <line x1="100" y1="40" x2="100" y2="200" stroke="#f4a0bf" stroke-width="0.5"/>
+              <line x1="125" y1="40" x2="125" y2="200" stroke="#f4a0bf" stroke-width="0.5"/>
+              <line x1="28" y1="90" x2="172" y2="90" stroke="#f4a0bf" stroke-width="0.5"/>
+              <line x1="28" y1="122" x2="172" y2="122" stroke="#f4a0bf" stroke-width="0.5"/>
+              <line x1="28" y1="154" x2="172" y2="154" stroke="#f4a0bf" stroke-width="0.5"/>
+            </g>
+            <!-- Eye markers -->
+            <circle cx="78" cy="105" r="4" fill="none" stroke="#f4a0bf" stroke-width="1.5"/>
+            <circle cx="122" cy="105" r="4" fill="none" stroke="#f4a0bf" stroke-width="1.5"/>
+            <circle cx="78" cy="105" r="1.5" fill="#f4a0bf"/>
+            <circle cx="122" cy="105" r="1.5" fill="#f4a0bf"/>
+            <!-- Nose marker -->
+            <circle cx="100" cy="128" r="2.5" fill="none" stroke="#f4a0bf" stroke-width="1"/>
+            <!-- Lip markers -->
+            <circle cx="88" cy="148" r="2" fill="#f4a0bf" opacity="0.8"/>
+            <circle cx="100" cy="152" r="2" fill="#f4a0bf" opacity="0.8"/>
+            <circle cx="112" cy="148" r="2" fill="#f4a0bf" opacity="0.8"/>
+            <!-- Cheek markers -->
+            <circle cx="58" cy="130" r="3" fill="none" stroke="#f4a0bf" stroke-width="1" opacity="0.7"/>
+            <circle cx="142" cy="130" r="3" fill="none" stroke="#f4a0bf" stroke-width="1" opacity="0.7"/>
+            <!-- Jawline dots -->
+            <circle cx="42" cy="162" r="1.5" fill="#f4a0bf" opacity="0.5"/>
+            <circle cx="100" cy="195" r="1.5" fill="#f4a0bf" opacity="0.5"/>
+            <circle cx="158" cy="162" r="1.5" fill="#f4a0bf" opacity="0.5"/>
+            <!-- Corner brackets -->
+            <path d="M28,60 L28,40 L48,40" fill="none" stroke="#d4537e" stroke-width="2"/>
+            <path d="M152,40 L172,40 L172,60" fill="none" stroke="#d4537e" stroke-width="2"/>
+            <path d="M28,195 L28,215 L48,215" fill="none" stroke="#d4537e" stroke-width="2"/>
+            <path d="M152,215 L172,215 L172,195" fill="none" stroke="#d4537e" stroke-width="2"/>
+            <!-- AI status -->
+            <rect x="50" y="220" width="100" height="18" rx="9" fill="rgba(212,83,126,0.2)"/>
+            <text x="100" y="232" text-anchor="middle" fill="#f4a0bf" font-size="8" font-weight="500" font-family="Inter,sans-serif">Analyzing facial features...</text>
+          </svg>
+        </div>
+      </div>
+      <div class="s1-bottom">
+        <div class="s1-ai-feedback">
+          <div class="ai-chip"><i class="ti ti-palette" aria-hidden="true" style="font-size:9px;margin-right:3px"></i>Warm Undertone</div>
+          <div class="ai-chip"><i class="ti ti-droplet" aria-hidden="true" style="font-size:9px;margin-right:3px"></i>Combination</div>
+          <div class="ai-chip"><i class="ti ti-circle" aria-hidden="true" style="font-size:9px;margin-right:3px"></i>Oval Face</div>
+        </div>
+        <div class="confidence-bar">
+          <div class="confidence-label"><span>AI confidence</span><span>87%</span></div>
+          <div class="conf-track"><div class="conf-fill"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="showScreen(2)">Scan My Face</button>
+          <button class="btn-secondary"><i class="ti ti-upload" aria-hidden="true" style="margin-right:4px"></i>Upload Photo</button>
+        </div>
+        <div class="hint-text"><i class="ti ti-sun" aria-hidden="true" style="font-size:10px;vertical-align:-1px;margin-right:3px"></i>For best results, use natural lighting</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: RESULTS DASHBOARD -->
+    <div class="screen" id="screen-2">
+      <div class="s2-bg" style="display:flex;flex-direction:column;flex:1;">
+        <div class="s2-header">
+          <div class="s2-topbar">
+            <div class="s2-back" onclick="showScreen(1)"><i class="ti ti-arrow-left" style="font-size:12px;vertical-align:-1px"></i> Back</div>
+            <div class="s2-title">Your Beauty Profile</div>
+            <div class="icon-btn" style="background:rgba(255,255,255,0.1)"><i class="ti ti-share" aria-hidden="true" style="color:#fff;font-size:14px"></i></div>
+          </div>
+          <div class="s2-profile-row">
+            <div class="s2-avatar"><i class="ti ti-user-circle" aria-hidden="true"></i></div>
+            <div class="s2-profile-info">
+              <div class="s2-profile-name">Scan Complete</div>
+              <div class="s2-style-tag">✦ Soft Glam · Natural Glow</div>
+            </div>
+          </div>
+          <div class="s2-tags">
+            <div class="s2-tag">Warm Undertone</div>
+            <div class="s2-tag">Oval Face</div>
+            <div class="s2-tag">Combination Skin</div>
+            <div class="s2-tag">Medium-Deep</div>
+          </div>
+        </div>
+        <div class="s2-body">
+          <div class="s2-section-title">Recommended for you</div>
+          <div class="s2-card">
+            <div class="s2-card-header">
+              <div>
+                <div class="s2-card-title">Foundation Match</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px">3 perfect shades found</div>
+              </div>
+              <div class="match-badge">94% match</div>
+            </div>
+            <div class="s2-product-row">
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#c68642;"></div>
+                <div class="s2-product-name">Warm Honey</div>
+              </div>
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#b5733c;"></div>
+                <div class="s2-product-name">Caramel Kiss</div>
+              </div>
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#d4956a;"></div>
+                <div class="s2-product-name">Peach Sand</div>
+              </div>
+            </div>
+            <button class="tryon-btn" onclick="showScreen(3)"><i class="ti ti-augmented-reality" aria-hidden="true" style="font-size:11px;margin-right:4px;vertical-align:-1px"></i>AR Try-On</button>
+          </div>
+          <div class="s2-card">
+            <div class="s2-card-header">
+              <div>
+                <div class="s2-card-title">Lipstick Picks</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px">Warm rosy tones suit you</div>
+              </div>
+              <div class="match-badge">91% match</div>
+            </div>
+            <div class="s2-product-row">
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#c0392b;"></div>
+                <div class="s2-product-name">Ruby Warm</div>
+              </div>
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#d4537e;"></div>
+                <div class="s2-product-name">Rose Nude</div>
+              </div>
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#c1766a;"></div>
+                <div class="s2-product-name">Terracotta</div>
+              </div>
+            </div>
+            <button class="tryon-btn" onclick="showScreen(3)"><i class="ti ti-augmented-reality" aria-hidden="true" style="font-size:11px;margin-right:4px;vertical-align:-1px"></i>AR Try-On</button>
+          </div>
+          <div class="s2-card">
+            <div class="s2-card-header">
+              <div>
+                <div class="s2-card-title">Eye Makeup</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:2px">Enhances almond eye shape</div>
+              </div>
+              <div class="match-badge">89% match</div>
+            </div>
+            <div class="s2-product-row">
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#8b6c8c;"></div>
+                <div class="s2-product-name">Smoky Plum</div>
+              </div>
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#c4a882;"></div>
+                <div class="s2-product-name">Champagne</div>
+              </div>
+              <div class="s2-product-chip">
+                <div class="s2-product-swatch" style="background:#4a3728;"></div>
+                <div class="s2-product-name">Warm Brown</div>
+              </div>
+            </div>
+            <button class="tryon-btn" onclick="showScreen(3)"><i class="ti ti-augmented-reality" aria-hidden="true" style="font-size:11px;margin-right:4px;vertical-align:-1px"></i>AR Try-On</button>
+          </div>
+          <button style="width:100%;height:44px;border-radius:22px;border:none;background:linear-gradient(135deg,#d4537e,#c8a6f0);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;" onclick="showScreen(4)">Shop All Recommendations →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: AR TRY-ON -->
+    <div class="screen" id="screen-3">
+      <div class="s3-bg">
+        <div class="s3-topbar">
+          <div class="icon-btn" style="background:rgba(255,255,255,0.1)" onclick="showScreen(2)"><i class="ti ti-arrow-left" aria-hidden="true" style="color:#fff;font-size:15px"></i></div>
+          <div style="font-size:14px;font-weight:600;color:#fff;">AR Try-On</div>
+          <div style="display:flex;gap:6px;">
+            <div class="icon-btn" style="background:rgba(255,255,255,0.1)"><i class="ti ti-refresh" aria-hidden="true" style="color:#fff;font-size:14px"></i></div>
+          </div>
+        </div>
+        <div class="s3-camera">
+          <div style="position:relative;">
+            <div class="s3-face-preview">
+              <div class="ar-grid">
+                <svg width="180" height="230" viewBox="0 0 180 230">
+                  <defs>
+                    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#d4537e" stroke-width="0.5"/>
+                    </pattern>
+                  </defs>
+                  <rect width="180" height="230" fill="url(#grid)"/>
+                </svg>
+              </div>
+              <!-- Face features -->
+              <svg width="140" height="180" viewBox="0 0 140 180" style="position:absolute;">
+                <!-- Eyes -->
+                <ellipse cx="45" cy="65" rx="16" ry="8" fill="rgba(80,40,20,0.8)"/>
+                <ellipse cx="95" cy="65" rx="16" ry="8" fill="rgba(80,40,20,0.8)"/>
+                <!-- Eyeshadow AR overlay -->
+                <ellipse cx="45" cy="62" rx="20" ry="12" fill="rgba(139,108,140,0.5)"/>
+                <ellipse cx="95" cy="62" rx="20" ry="12" fill="rgba(139,108,140,0.5)"/>
+                <!-- Lip AR overlay - active -->
+                <path d="M52,130 Q70,124 88,130 Q70,144 52,130 Z" fill="rgba(212,83,126,0.7)"/>
+                <path d="M52,130 Q70,136 88,130 Q70,144 52,130 Z" fill="rgba(180,60,100,0.7)"/>
+                <!-- Contour -->
+                <path d="M20,90 Q22,120 30,150" fill="none" stroke="rgba(150,80,40,0.25)" stroke-width="8" stroke-linecap="round"/>
+                <path d="M120,90 Q118,120 110,150" fill="none" stroke="rgba(150,80,40,0.25)" stroke-width="8" stroke-linecap="round"/>
+                <!-- Blush -->
+                <ellipse cx="25" cy="100" rx="18" ry="10" fill="rgba(220,120,120,0.2)"/>
+                <ellipse cx="115" cy="100" rx="18" ry="10" fill="rgba(220,120,120,0.2)"/>
+              </svg>
+            </div>
+            <!-- AR labels -->
+            <div style="position:absolute;top:16px;right:-8px;background:rgba(212,83,126,0.85);color:#fff;font-size:8px;font-weight:600;padding:3px 8px;border-radius:8px;">LIVE</div>
+            <!-- Tracking dots -->
+            <div style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;">
+              <div style="position:absolute;top:24%;left:22%;width:6px;height:6px;border:1.5px solid #f4a0bf;border-radius:50%;"></div>
+              <div style="position:absolute;top:24%;right:22%;width:6px;height:6px;border:1.5px solid #f4a0bf;border-radius:50%;"></div>
+              <div style="position:absolute;top:69%;left:50%;transform:translateX(-50%);width:6px;height:6px;border:1.5px solid #f4a0bf;border-radius:50%;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Toggle buttons -->
+        <div class="s3-toggle-row">
+          <button class="s3-toggle">Foundation</button>
+          <button class="s3-toggle active">Lipstick</button>
+          <button class="s3-toggle">Eyeshadow</button>
+          <button class="s3-toggle">Full Look</button>
+        </div>
+        <!-- Shade selector -->
+        <div style="padding:0 14px;margin-bottom:10px;">
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:6px;">Select shade</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div style="width:26px;height:26px;border-radius:50%;background:#c0392b;border:2px solid #fff;cursor:pointer;flex-shrink:0;"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:#d4537e;cursor:pointer;flex-shrink:0;opacity:0.7;"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:#c1766a;cursor:pointer;flex-shrink:0;opacity:0.7;"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:#a0522d;cursor:pointer;flex-shrink:0;opacity:0.7;"></div>
+            <div style="width:22px;height:22px;border-radius:50%;background:#cc2a36;cursor:pointer;flex-shrink:0;opacity:0.7;"></div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.35);margin-left:4px;">Ruby Warm</div>
+          </div>
+        </div>
+        <!-- Intensity slider -->
+        <div class="s3-intensity">
+          <div class="s3-int-label"><span>Natural</span><span>Intensity</span><span>Bold</span></div>
+          <input type="range" class="s3-slider" min="0" max="100" value="65" step="1" aria-label="Makeup intensity">
+        </div>
+        <!-- Bottom controls -->
+        <div class="s3-bottom">
+          <button class="before-after-btn">Before / After</button>
+          <div class="capture-btn" role="button" aria-label="Capture photo"><div class="capture-inner"></div></div>
+          <button class="save-btn" onclick="showScreen(4)"><i class="ti ti-bookmark" aria-hidden="true" style="font-size:11px;margin-right:3px;vertical-align:-1px"></i>Save Look</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: PRODUCTS -->
+    <div class="screen" id="screen-4">
+      <div class="s4-bg">
+        <div class="s4-header">
+          <div class="s4-topbar">
+            <div onclick="showScreen(2)" style="color:var(--color-text-secondary);font-size:12px;cursor:pointer;"><i class="ti ti-arrow-left" style="font-size:12px;vertical-align:-1px"></i> Back</div>
+            <div class="s4-title">Matched Products</div>
+            <div style="font-size:12px;color:#d4537e;font-weight:500;cursor:pointer;">Filter</div>
+          </div>
+          <div class="s4-filter-row">
+            <button class="filter-chip active">All</button>
+            <button class="filter-chip">Foundation</button>
+            <button class="filter-chip">Lips</button>
+            <button class="filter-chip">Eyes</button>
+            <button class="filter-chip">Blush</button>
+          </div>
+        </div>
+        <div class="s4-body">
+          <div class="product-card">
+            <div class="product-img" style="background:#f5e6d0;">🏆</div>
+            <div class="product-info">
+              <div class="product-name">Soft Matte Foundation</div>
+              <div class="product-brand">NARS Cosmetics · Warm Honey N4</div>
+              <div class="product-meta">
+                <div class="rating-badge"><i class="ti ti-star-filled" aria-hidden="true" style="font-size:10px"></i> 4.8</div>
+                <div class="local-badge">Available locally</div>
+                <div style="font-size:10px;color:var(--color-text-secondary);margin-left:auto;">₦28,500</div>
+              </div>
+              <div class="ai-reason"><span class="ai-reason-label">AI:</span> Your warm undertone + medium-deep skin tone pairs perfectly with this formula's yellow base. Buildable coverage suits combination skin.</div>
+              <div class="product-actions">
+                <div class="shade-dot" style="background:#c68642;"></div>
+                <div class="shade-dot" style="background:#b5733c;"></div>
+                <div class="shade-dot" style="background:#d4956a;"></div>
+                <button class="buy-btn">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="background:#fce4ec;">💄</div>
+            <div class="product-info">
+              <div class="product-name">Amplified Lip Colour</div>
+              <div class="product-brand">MAC Cosmetics · Ruby Woo</div>
+              <div class="product-meta">
+                <div class="rating-badge"><i class="ti ti-star-filled" aria-hidden="true" style="font-size:10px"></i> 4.9</div>
+                <div class="local-badge">Available locally</div>
+                <div style="font-size:10px;color:var(--color-text-secondary);margin-left:auto;">₦12,000</div>
+              </div>
+              <div class="ai-reason"><span class="ai-reason-label">AI:</span> Blue-red tones contrast beautifully against your warm complexion and make teeth appear whiter — ideal for oval faces.</div>
+              <div class="product-actions">
+                <div class="shade-dot" style="background:#c0392b;"></div>
+                <div class="shade-dot" style="background:#d4537e;"></div>
+                <button class="buy-btn">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="background:#e8d5f0;">✨</div>
+            <div class="product-info">
+              <div class="product-name">Eyeshadow Palette</div>
+              <div class="product-brand">Urban Decay · Warm Neutrals</div>
+              <div class="product-meta">
+                <div class="rating-badge"><i class="ti ti-star-filled" aria-hidden="true" style="font-size:10px"></i> 4.7</div>
+                <div style="font-size:10px;color:var(--color-text-tertiary)">Ships in 3–5 days</div>
+                <div style="font-size:10px;color:var(--color-text-secondary);margin-left:auto;">₦45,000</div>
+              </div>
+              <div class="ai-reason"><span class="ai-reason-label">AI:</span> Earthy mauve-brown tones deepen your eye shape and complement warm skin tones without clashing with your undertone.</div>
+              <div class="product-actions">
+                <div class="shade-dot" style="background:#8b6c8c;"></div>
+                <div class="shade-dot" style="background:#c4a882;"></div>
+                <div class="shade-dot" style="background:#4a3728;"></div>
+                <button class="buy-btn">Add to Bag</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: PROFILE -->
+    <div class="screen" id="screen-5">
+      <div class="s5-bg">
+        <div class="s5-header">
+          <div class="s5-topbar">
+            <div onclick="showScreen(2)" style="color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;"><i class="ti ti-arrow-left" style="font-size:12px;vertical-align:-1px"></i> Back</div>
+            <div style="font-size:14px;font-weight:600;color:#fff;">My Profile</div>
+            <div class="icon-btn" style="background:rgba(255,255,255,0.1)"><i class="ti ti-dots" aria-hidden="true" style="color:#fff;font-size:14px"></i></div>
+          </div>
+          <div class="s5-avatar-wrap">
+            <div class="s5-avatar">💅</div>
+            <div class="s5-uname">Amara Okonkwo</div>
+            <div class="s5-usub">Member since Jan 2025</div>
+          </div>
+          <div class="s5-stats">
+            <div class="s5-stat">
+              <div class="s5-stat-val">24</div>
+              <div class="s5-stat-key">Saved Looks</div>
+            </div>
+            <div class="s5-stat" style="border-left:0.5px solid rgba(255,255,255,0.1)">
+              <div class="s5-stat-val">91%</div>
+              <div class="s5-stat-key">Match Score</div>
+            </div>
+            <div class="s5-stat" style="border-left:0.5px solid rgba(255,255,255,0.1)">
+              <div class="s5-stat-val">7</div>
+              <div class="s5-stat-key">Scans Done</div>
+            </div>
+          </div>
+        </div>
+        <div class="s5-body">
+          <!-- Saved looks -->
+          <div class="pref-card">
+            <div class="pref-card-title"><i class="ti ti-bookmark" aria-hidden="true" style="font-size:12px;margin-right:4px;vertical-align:-1px"></i>Saved Looks</div>
+            <div class="gallery-row">
+              <div class="gallery-thumb">🌸</div>
+              <div class="gallery-thumb">✨</div>
+              <div class="gallery-thumb">💋</div>
+              <div class="gallery-thumb">🌿</div>
+              <div class="gallery-thumb" style="background:rgba(212,83,126,0.1);border-style:dashed;color:var(--color-text-tertiary);font-size:18px;">+</div>
+            </div>
+          </div>
+
+          <!-- Preferences -->
+          <div class="pref-card">
+            <div class="pref-card-title"><i class="ti ti-adjustments" aria-hidden="true" style="font-size:12px;margin-right:4px;vertical-align:-1px"></i>Look Preferences</div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-label">Style intensity</div>
+                <div class="pref-sub">Natural → Glam</div>
+              </div>
+              <input type="range" class="slider-mini" min="0" max="100" value="55" step="1" aria-label="Style intensity from natural to glam">
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-label">Budget level</div>
+              </div>
+            </div>
+            <div class="budget-row">
+              <button class="budget-chip">Budget</button>
+              <button class="budget-chip active">Mid-range</button>
+              <button class="budget-chip">Luxury</button>
+            </div>
+          </div>
+
+          <!-- Skin profile -->
+          <div class="pref-card">
+            <div class="pref-card-title"><i class="ti ti-chart-dots" aria-hidden="true" style="font-size:12px;margin-right:4px;vertical-align:-1px"></i>Skin Profile</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:var(--color-background-secondary);border-radius:10px;padding:10px;">
+                <div style="font-size:9px;color:var(--color-text-tertiary);margin-bottom:4px;">Undertone</div>
+                <div style="font-size:12px;font-weight:600;color:var(--color-text-primary);">Warm</div>
+              </div>
+              <div style="background:var(--color-background-secondary);border-radius:10px;padding:10px;">
+                <div style="font-size:9px;color:var(--color-text-tertiary);margin-bottom:4px;">Skin type</div>
+                <div style="font-size:12px;font-weight:600;color:var(--color-text-primary);">Combination</div>
+              </div>
+              <div style="background:var(--color-background-secondary);border-radius:10px;padding:10px;">
+                <div style="font-size:9px;color:var(--color-text-tertiary);margin-bottom:4px;">Face shape</div>
+                <div style="font-size:12px;font-weight:600;color:var(--color-text-primary);">Oval</div>
+              </div>
+              <div style="background:var(--color-background-secondary);border-radius:10px;padding:10px;">
+                <div style="font-size:9px;color:var(--color-text-tertiary);margin-bottom:4px;">Tone depth</div>
+                <div style="font-size:12px;font-weight:600;color:var(--color-text-primary);">Medium-Deep</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="improve-btn"><i class="ti ti-brain" aria-hidden="true" style="font-size:14px;margin-right:6px;vertical-align:-2px"></i>Improve My Matches</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showScreen(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', i + 1 === n);
+    });
+    const el = document.getElementById('screen-' + n);
+    if (el) el.classList.add('active');
+  }
+</script>
